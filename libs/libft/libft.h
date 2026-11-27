@@ -76,7 +76,7 @@ int		ft_atoi(const char *nptr);
 long	ft_atol(const char *nptr);
 float	ft_atof(const char *nptr);
 double	ft_atod(const char *nptr);
-size_t	word_len(const char *s, char del);
+size_t	ft_wordlen(const char *s, char del);
 size_t	count_words(const char *s, char del);
 size_t	sig_digits_strlen(const char *nbr);
 

@@ -39,6 +39,7 @@ endif
 PRINTF_DIR		= printf
 GNL_DIR			= gnl
 ARENA_DIR		= arena
+LARENA_DIR		= larena
 BUILD_DIR		= build
 RELEASE_DIR		= $(BUILD_DIR)/release
 DEBUG_DIR		= $(BUILD_DIR)/debug
@@ -79,6 +80,7 @@ SRCS = \
 		ft_strjoin.c \
 		ft_strtrim.c \
 		ft_split.c \
+		ft_wordlen.c \
 		ft_itoa.c \
 		ft_strmapi.c \
 		ft_striteri.c \
@@ -117,7 +119,11 @@ SRCS = \
 		$(ARENA_DIR)/arena_itoa.c \
 		$(ARENA_DIR)/arena_split.c \
 		$(ARENA_DIR)/arena_pointer.c \
-		$(ARENA_DIR)/arena_cleanup.c
+		$(ARENA_DIR)/arena_cleanup.c \
+		$(LARENA_DIR)/larena.c \
+		$(LARENA_DIR)/larena_alloc.c \
+		$(LARENA_DIR)/larena_rewind.c \
+		$(LARENA_DIR)/larena_strings.c
 
 # ---- objects / dependencies ---------------------------------------------- #
 OBJS		= $(addprefix $(RELEASE_DIR)/, $(SRCS:.c=.o))

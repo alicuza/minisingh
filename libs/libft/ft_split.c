@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   arena_split.c                                      :+:      :+:    :+:   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sancuta <sancuta@student.42vienna.com      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/21 20:26:16 by sancuta           #+#    #+#             */
-/*   Updated: 2026/05/12 16:41:13 by sancuta          ###   ########.fr       */
+/*   Created: 2025/10/01 18:01:28 by sancuta           #+#    #+#             */
+/*   Updated: 2026/03/15 22:41:45 by sancuta          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "arena.h"
+#include "libft.h"
 
 size_t	count_words(const char *s, char del)
 {
@@ -28,36 +28,39 @@ size_t	count_words(const char *s, char del)
 	return (count);
 }
 
-size_t	word_len(const char *s, char del)
+static char	**on_alloc_fail_free_str_arr(char **arr, size_t ind)
 {
-	size_t	i;
-
-	i = 0;
-	while (s[i] && s[i] != del)
-		i++;
-	return (i);
+	while (ind-- > 0)
+		free(arr[ind]);
+	free(arr);
+	return (NULL);
 }
 
-size_t	arena_split(t_arena *dest, const char *src, char del)
+char	**ft_split(const char *s, char c)
 {
-	size_t	offs;
+	char	**res;
 	size_t	i;
-	size_t	word_cnt;
+	size_t	word_nr;
 	size_t	len;
 
-	word_cnt = count_words(src, del);
-	offs = arena_alloc(dest, (word_cnt + 1) * sizeof(char *), _Alignof(char *));
+	if (!s)
+		return (NULL);
+	word_nr = count_words(s, c);
+	res = malloc((word_nr + 1) * sizeof (char *));
+	if (!res)
+		return (NULL);
 	i = 0;
-	while (i < word_cnt)
+	while (i < word_nr)
 	{
-		while (*src == del)
-			src++;
-		len = word_len(src, del);
-		((char **)(dest->buf + offs))[i]
-			= dest->buf + arena_strlcpy(dest, src, (len + 1) * sizeof(char));
-		src += len;
+		while (*s == c)
+			s++;
+		len = ft_wordlen(s, c);
+		res[i] = ft_substr(s, 0, len);
+		if (!res[i])
+			return (on_alloc_fail_free_str_arr(res, i));
+		s += len;
 		i++;
 	}
-	((char **)(dest->buf + offs))[i] = NULL;
-	return (offs);
+	res[word_nr] = NULL;
+	return (res);
 }
