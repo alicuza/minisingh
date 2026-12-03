@@ -21,11 +21,13 @@ void	init_shell(t_shell *sh, char **envp)
 	sh->is_interactive = isatty(STDIN_FILENO);
 }
 
-int	main(void)
+int	main(int argc, char **argv, char **envp)
 {
+	(void) argc;
+	(void) argv;
 	t_shell	sh;
 
-	init_shell(&sh, environ);
+	init_shell(&sh, envp);
 	init_signals();
 	sh.status = shell_loop(&sh);
 	cleanup_shell(&sh);

@@ -12,12 +12,10 @@ typedef struct s_env_entry
 	struct s_env_entry	*next;
 }	t_env_entry;
 
-struct s_env
+typedef struct s_env
 {
 	t_env_entry	*head;
-};
-
-typedef struct s_env	t_env;
+}	t_env;
 
 typedef enum e_ttype
 {
@@ -27,7 +25,8 @@ typedef enum e_ttype
 	T_OUT,
 	T_APPEND,
 	T_HEREDOC,
-	T_EOF
+	T_EOF,
+	T_COUNT
 }	t_ttype;
 
 typedef enum e_redir_type
@@ -35,7 +34,8 @@ typedef enum e_redir_type
 	R_IN,
 	R_OUT,
 	R_APPEND,
-	R_HEREDOC
+	R_HEREDOC,
+	R_COUNT
 }	t_redir_type;
 
 typedef enum e_lex_status
@@ -44,14 +44,16 @@ typedef enum e_lex_status
 	LEX_OK,
 	LEX_EOF,
 	LEX_EMPTY,
-	LEX_ERR_QUOTE
+	LEX_ERR_QUOTE,
+	LEX_COUNT
 }	t_lex_status;
 
 typedef enum e_parse_status
 {
 	PARSE_NONE,
 	PARSE_OK,
-	PARSE_ERR_SYNTAX
+	PARSE_ERR_SYNTAX,
+	PARSE_COUNT
 }	t_parse_status;
 
 typedef struct s_token
