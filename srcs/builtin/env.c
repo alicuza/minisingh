@@ -2,5 +2,19 @@
 /* env — print environment                                            */
 /* ------------------------------------------------------------------ */
 
-builtin_env(sh, argv)
-  Print each entry of the environment array. No options or arguments.
+//  Print each entry of the environment array. No options or arguments.
+#include "types.h"
+#include <stdio.h>
+void	builtin_env(t_shell *sh)
+{
+	t_env_entry *temp;
+
+	temp = sh->env->head;
+	while (temp)
+	{
+		printf("%s", temp->key);
+		printf("=");
+		printf("%s\n", temp->val);
+		temp = temp->next;
+	}
+}

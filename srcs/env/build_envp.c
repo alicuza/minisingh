@@ -1,9 +1,18 @@
 /* ------------------------------------------------------------------ */
 /* build_envp — array for execve                                      */
 /* ------------------------------------------------------------------ */
+#include "env.h"
 
-env_count(env)
-  Count entries in env's list.
+int env_count(t_env *env)
+{
+  int count;
+  t_env_entry *temp;
 
-build_envp(sh, env)
-  Build a NULL-terminated "key=value" array in sh->arena. Temporary.
+  temp = env->head;
+  while (temp)
+  {
+    temp = temp->next;
+    count++;
+  }
+  return (count);
+}
