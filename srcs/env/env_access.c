@@ -3,6 +3,8 @@
 /* ------------------------------------------------------------------ */
 #include "env.h"
 #include "libft.h"
+#include "utils.h"
+#include <stdio.h>
 
 //env_get(env, key)
   //Walk env's list for an exact key match; return the value (borrowed).
@@ -14,7 +16,7 @@ char	*ft_get_env(t_env *env, char *key)
 	temp = env->head;
 	while (temp)
 	{
-		if (ft_strncmp(temp->key, key, ft_strlen(key)) == 0)
+		if (ft_strcmp(temp->key, key) == 0)
 			return temp->val;
 		temp = temp->next;
 	}
@@ -38,7 +40,7 @@ int	ft_set_env(t_shell *sh, char *key, char *val)
 
 	while (temp)
 	{
-		if (ft_strncmp(temp->key, key, ft_strlen(key)) == 0)
+		if (ft_strcmp(temp->key, key) == 0)
 		{
 			dup = ft_strdup(val);
 			if (dup == NULL)
@@ -49,7 +51,7 @@ int	ft_set_env(t_shell *sh, char *key, char *val)
 		}
 		temp = temp->next;
 	}
-	temp = env_new_entry_kv(key,val);
+	temp = env_new_entry_kv(key, val);
 	if (temp== NULL)
 		return (1);
 	add_back_env_entry(&sh->env->head, &sh->env->end, temp);
@@ -58,3 +60,30 @@ int	ft_set_env(t_shell *sh, char *key, char *val)
 
 //env_unset(env, key)
 //  Unlink and free the matching entry. Missing key is silent.
+
+int	ft_unset_env(t_shell *sh, char *key)
+{
+	t_env_entry	*prev;
+	t_env_entry	*curr;
+
+	prev = sh->env->head;
+	curr = prev->next;
+	if (ft_strcmp(sh->env->head->key, key) == 0)
+	{
+		free_env_entry(prev);
+		sh->env->head = curr;
+		return (0);
+	}
+	while (curr)
+	{
+		if (ft_strcmp(curr->key, key) == 0)
+		{
+			prev->next = curr->next;
+			free_env_entry(curr);
+			return (0);
+		}
+		prev = curr;
+		curr = curr->next;
+	}
+	return (0);
+}

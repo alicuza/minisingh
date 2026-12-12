@@ -15,6 +15,7 @@ typedef struct s_env_entry
 typedef struct s_env
 {
 	t_env_entry	*head;
+	t_env_entry *end;
 }	t_env;
 
 typedef enum e_ttype

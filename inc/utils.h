@@ -12,5 +12,6 @@ bool	word_has_quote(char *s);
 bool	valid_name(char *s);
 char	*strip_quotes(char *s);
 char	*read_line(char *prompt);
+int     ft_strcmp(const char *s1, const char *s2);
 
 #endif

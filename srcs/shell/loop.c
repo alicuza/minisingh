@@ -5,11 +5,37 @@
 #include "parser.h"
 #include "utils.h"
 #include "signals.h"
+#include "libft.h"
+#include "builtin.h"
 
 # ifdef DEBUG
 #  include "debug.h"
 # endif
 
+int 	count_cmds(t_cmd *cmd_list)
+{
+	t_cmd	*cmd;
+	int		i;
+
+	i = 0;
+	cmd = cmd_list;
+	while (cmd)
+	{
+		i++;
+		cmd = cmd->next;
+	}
+	return (i);
+}
+int excute_cmd(t_shell *sh,t_cmd *cmd_list)
+{
+	if (count_cmds(cmd_list) == 1)
+	{
+		if (is_builtin(cmd_list->words->text))
+			return run_builtin(sh,cmd_list);
+	}
+	return 1;
+
+}
 int	run_line(t_shell *sh, char *line)
 {
 	t_cmd	*cmd_list;
@@ -17,13 +43,15 @@ int	run_line(t_shell *sh, char *line)
 	cmd_list = parse_line(line, sh);
 	if (cmd_list)
 	{
-#ifdef DEBUG
+	#ifdef DEBUG
 		print_ast(cmd_list, sh);
-#endif
+	#endif
 		sh->status = 0;
 	}
+	sh->status = excute_cmd(sh,cmd_list);
 	if (g_signal == SIGINT)
 		consume_sigint(sh);
+	
 	return (sh->status);
 }
 
@@ -33,7 +61,7 @@ int	shell_loop(t_shell *sh)
 
 	while (true)
 	{
-		line = read_line("minisingh$ ");
+		line = read_line("minishell$ ");
 		if (g_signal == SIGINT)
 		{
 			consume_sigint(sh);
@@ -46,6 +74,13 @@ int	shell_loop(t_shell *sh)
 			add_history(line);
 		sh->status = run_line(sh, line);
 		larena_reset(&sh->arena);
+		#ifdef DEBUG
+		if(ft_strncmp(line,"exit",4)==0)
+		{
+			free(line);
+			break ;
+		}
+		#endif
 		free(line);
 	}
 	return (sh->status);

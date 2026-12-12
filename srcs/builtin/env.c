@@ -5,7 +5,8 @@
 //  Print each entry of the environment array. No options or arguments.
 #include "types.h"
 #include <stdio.h>
-void	builtin_env(t_shell *sh)
+
+int	builtin_env(t_shell *sh)
 {
 	t_env_entry *temp;
 
@@ -17,4 +18,5 @@ void	builtin_env(t_shell *sh)
 		printf("%s\n", temp->val);
 		temp = temp->next;
 	}
+	return (0);
 }

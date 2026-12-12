@@ -7,6 +7,18 @@
 #include "env.h"
 #include "libft.h"
 
+
+
+char *shell_level(char *oldlevel)
+{
+	int lvl;
+	//char *lvlstr;
+	if (!oldlevel)
+		return (ft_strdup("1"));
+	lvl = ft_atoi(oldlevel);
+	lvl++;
+	return (ft_itoa(lvl));
+}
 void	add_back_env_entry(t_env_entry **head, t_env_entry **end, t_env_entry *new)
 {
 	if (!head || !end || !new)
