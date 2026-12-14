@@ -94,6 +94,7 @@ test:
 		-I $(LIBFT_DIR)/larena -I $(LIBFT_DIR) \
 		tests/larena_test.c $(LIBFT_DEBUG) -o tests/larena_test
 	./tests/larena_test
+	bash tests/check_tracked.sh
 
 # ---- phony targets ------------------------------------------------------- #
 .PHONY: all debug clean fclean re test
