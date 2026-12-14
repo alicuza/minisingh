@@ -35,18 +35,20 @@ static t_cmd	*parse_simple_command(t_parser *p)
 	{
 		type = parse_peek(p);
 		if (type == T_WORD)
-			push_word_node(cmd, new_word_node(p->sh, parse_consume(p)));
-		else if (is_redir(type))
 		{
-			r = parse_redirection(p);
-			if (p->status != PARSE_OK)
-				return (NULL);
-			push_redir_node(cmd, r);
+			push_word_node(cmd, new_word_node(p->sh, parse_consume(p)));
+			continue ;
 		}
-		else
+		else if (!is_redir(type))
 			break ;
+		r = parse_redirection(p);
+		if (p->status != PARSE_OK)
+			return (NULL);
+		push_redir_node(cmd, r);
 	}
 	p->status = PARSE_OK;
+	if (!cmd->words && !cmd->redirs)
+		p->status = PARSE_ERR_SYNTAX;
 	return (cmd);
 }
 
