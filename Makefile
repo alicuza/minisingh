@@ -59,11 +59,26 @@ $(NAME): $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) all
 	$(CC) $(CFLAGS) $(RELEASE_FLAGS) $(OBJS) $(LIBFT) $(LDLIBS) -o $@
 
-$(DEBUG_NAME): $(DEBUG_OBJS)
-	$(MAKE) -C $(LIBFT_DIR) debug
+$(LIBFT_DEBUG): FORCE
+	$(MAKE) -C $(LIBFT_DIR) debug SAN=$(SAN)
+
+$(DEBUG_DIR)/$(NAME): $(DEBUG_OBJS) $(LIBFT_DEBUG)
+	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(DEBUG_FLAGS) $(DEBUG_OBJS) $(LIBFT_DEBUG) $(LDLIBS) -o $@
 
+FORCE:
+
+$(DEBUG_NAME): $(DEBUG_DIR)/$(NAME)
+	ln -sf $(DEBUG_DIR)/$(NAME) $@
+
 debug: $(DEBUG_NAME)
+
+debug-asan: SAN = 1
+debug-asan: CFLAGS += -fsanitize=address,undefined
+debug-asan: $(DEBUG_NAME)
+
+debug-valgrind: debug
+	valgrind --leak-check=full $(VALGRIND_ARGS) ./$(DEBUG_NAME) $(ARGS)
 
 # ---- object compilation -------------------------------------------------- #
 $(RELEASE_DIR)/%.o: srcs/%.c
@@ -97,7 +112,7 @@ test:
 	bash tests/check_tracked.sh
 
 # ---- phony targets ------------------------------------------------------- #
-.PHONY: all debug clean fclean re test
+.PHONY: all debug debug-asan debug-valgrind clean fclean re test FORCE
 
 # ---- dependencies -------------------------------------------------------- #
 -include $(DEPS)
