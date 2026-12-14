@@ -86,8 +86,17 @@ fclean: clean
 re: fclean
 	$(MAKE) all
 
+# ---- tests --------------------------------------------------------------- #
+test:
+	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(LIBFT_DIR) asan
+	$(CC) -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
+		-I $(LIBFT_DIR)/larena -I $(LIBFT_DIR) \
+		tests/larena_test.c $(LIBFT_DEBUG) -o tests/larena_test
+	./tests/larena_test
+
 # ---- phony targets ------------------------------------------------------- #
-.PHONY: all debug clean fclean re
+.PHONY: all debug clean fclean re test
 
 # ---- dependencies -------------------------------------------------------- #
 -include $(DEPS)

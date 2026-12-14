@@ -58,13 +58,12 @@ typedef struct s_larena_mark
 
 t_larena		larena_init(size_t seg_size, void (*clean)(void *), void *env);
 void			*larena_alloc(t_larena *a, size_t size, size_t align);
-void			larena_oom(t_larena *a);
-void			larena_trim(t_larena *a, t_larena_seg *keep);
+int				larena_trim(t_larena *a, t_larena_seg *keep);
 t_larena_mark	larena_mark(t_larena *a);
 void			larena_rewind(t_larena_mark mark);
 void			larena_reset(t_larena *a);
 void			larena_free(t_larena *a);
-void			*larena_memcpy(t_larena *a, void *src, size_t size);
+void			*larena_memcpy(t_larena *a, const void *src, size_t size);
 void			*larena_memset(t_larena *a, int c, size_t size);
 char			*larena_strlcpy(t_larena *a, const char *src, size_t size);
 char			*larena_itoa(t_larena *a, int n);

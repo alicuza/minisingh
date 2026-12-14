@@ -32,7 +32,7 @@ endif
 
 # ---- sanitizer ----------------------------------------------------------- #
 ifdef SAN
-CFLAGS += -fsanitize=address
+CFLAGS += -fsanitize=address,undefined
 endif
 
 # ---- build directories --------------------------------------------------- #
@@ -120,7 +120,7 @@ SRCS = \
 		$(ARENA_DIR)/arena_split.c \
 		$(ARENA_DIR)/arena_pointer.c \
 		$(ARENA_DIR)/arena_cleanup.c \
-		$(LARENA_DIR)/larena.c \
+		$(LARENA_DIR)/larena_init.c \
 		$(LARENA_DIR)/larena_alloc.c \
 		$(LARENA_DIR)/larena_rewind.c \
 		$(LARENA_DIR)/larena_strings.c
