@@ -31,7 +31,7 @@ MAKEFLAGS += -j$(shell nproc 2>/dev/null || echo 1)
 endif
 
 # ---- sanitizer ----------------------------------------------------------- #
-ifdef SAN
+ifeq ($(SAN),1)
 CFLAGS += -fsanitize=address,undefined
 endif
 
@@ -143,6 +143,7 @@ $(RELEASE_NAME): $(OBJS)
 
 $(DEBUG_NAME): $(DEBUG_OBJS)
 	$(AR) $(ARFLAGS) $@ $^
+
 
 # ---- object compilation -------------------------------------------------- #
 $(RELEASE_DIR)/%.o: %.c
