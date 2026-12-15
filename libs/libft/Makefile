@@ -84,7 +84,6 @@ SRCS = \
 		ft_itoa.c \
 		ft_strmapi.c \
 		ft_striteri.c \
-		ft_print_memory.c \
 		ft_write.c \
 		ft_putchar_fd.c \
 		ft_putstr_fd.c \

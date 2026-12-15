@@ -26,7 +26,6 @@ int	is_valid_identifier(const char *assign)
 			break ;
 		if (assign[i] != '_' && !ft_isalnum(assign[i]))
 		{
-			printf("\nerror\n\n");
 			return (0);
 		}
 		i++;
