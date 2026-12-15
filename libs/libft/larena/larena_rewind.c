@@ -1,30 +1,30 @@
 #include <stdlib.h>
 #include "larena.h"
 
-int	larena_trim(t_larena *a, t_larena_seg *keep)
+int	larena_trim(t_larena *a, t_larena_seg *last)
 {
 	t_larena_seg	*seg;
-	t_larena_seg	*dead;
+	t_larena_seg	*trim;
 
 	seg = a->head;
-	while (seg && seg != keep)
+	while (seg && seg != last)
 		seg = seg->next;
-	if (keep && !seg)
+	if (last && !seg)
 		return (0);
-	dead = a->head;
-	if (keep)
+	trim = a->head;
+	if (last)
 	{
-		dead = keep->next;
-		keep->next = NULL;
+		trim = last->next;
+		last->next = NULL;
 	}
 	else
 		a->head = NULL;
-	a->tail = keep;
-	while (dead)
+	a->tail = last;
+	while (trim)
 	{
-		seg = dead->next;
-		free(dead);
-		dead = seg;
+		seg = trim->next;
+		free(trim);
+		trim = seg;
 	}
 	return (1);
 }
