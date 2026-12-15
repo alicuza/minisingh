@@ -26,16 +26,17 @@ int 	count_cmds(t_cmd *cmd_list)
 	}
 	return (i);
 }
-int excute_cmd(t_shell *sh,t_cmd *cmd_list)
+
+int	excute_cmd(t_shell *sh,t_cmd *cmd_list)
 {
 	if (count_cmds(cmd_list) == 1)
 	{
 		if (is_builtin(cmd_list->words->text))
 			return run_builtin(sh,cmd_list);
 	}
-	return 1;
-
+	return (1);
 }
+
 int	run_line(t_shell *sh, char *line)
 {
 	t_cmd	*cmd_list;
@@ -51,7 +52,6 @@ int	run_line(t_shell *sh, char *line)
 	sh->status = excute_cmd(sh,cmd_list);
 	if (g_signal == SIGINT)
 		consume_sigint(sh);
-	
 	return (sh->status);
 }
 

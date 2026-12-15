@@ -32,7 +32,7 @@ int run_builtin(t_shell *sh,t_cmd *cmd)
   else if (ft_strcmp(cmd_name, "cd") == 0)
   {
     if (cmd->words->next->next == NULL)
-      return (builtin_cd(cmd->words->next->text));
+      return (builtin_cd(sh, cmd->words->next->text));
     else
       return (printf("minishell: cd: too many arguments"),1);
   }
@@ -40,6 +40,8 @@ int run_builtin(t_shell *sh,t_cmd *cmd)
     return builtin_env(sh);
   else if (ft_strcmp(cmd_name, "unset") == 0)
     return builtin_unset(sh, cmd);
+  else if (ft_strcmp(cmd_name, "export") == 0)
+    return builtin_export(sh, cmd);
   return (1);
 }
 

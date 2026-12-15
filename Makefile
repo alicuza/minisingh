@@ -43,6 +43,7 @@ SRCS = \
 		utils/str_utils.c\
 		utils/ft_strndup.c\
 		utils/ft_strcmp.c\
+		utils/int_utils.c\
 		env/env_free.c\
 		env/env_init.c\
 		env/env_access.c\
@@ -53,6 +54,8 @@ SRCS = \
 		builtin/unset.c\
 		builtin/dispatch.c\
 		builtin/echo.c\
+		builtin/export.c\
+		error/errors.c\
 
 # ---- build directories --------------------------------------------------- #
 BUILD_DIR		= build

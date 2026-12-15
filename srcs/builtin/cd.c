@@ -19,7 +19,7 @@ int	builtin_cd(t_shell *sh, char *path)
 		return (printf("minishell: cd %s: No such file or directory", path), 1); // error handling
 	if (oldpwd)
 	{
-		ft_set_env(sh,"OLDPWD",oldpwd);
+		ft_set_env_kv(sh,"OLDPWD",oldpwd);
 	}
 	pwd = getcwd(NULL,0);
 	if (pwd == NULL)
@@ -27,7 +27,7 @@ int	builtin_cd(t_shell *sh, char *path)
 		//error handling
 		return (1);
 	}
-	ft_set_env(sh,"PWD",pwd);
+	ft_set_env_kv(sh,"PWD",pwd);
 	free(pwd);
 	return (0);
 }

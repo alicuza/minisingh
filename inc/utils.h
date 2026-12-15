@@ -13,5 +13,7 @@ bool	valid_name(char *s);
 char	*strip_quotes(char *s);
 char	*read_line(char *prompt);
 int     ft_strcmp(const char *s1, const char *s2);
+int     is_integer(long num, char *end);
+long	ft_strtoi_as_long(char *str, char *end);
 
 #endif

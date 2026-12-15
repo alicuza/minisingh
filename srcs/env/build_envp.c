@@ -72,6 +72,8 @@ char	**envp(t_env *env)
 	while (i < count && env_cur)
 	{
 		ret[i] = ft_strjoin_char(env_cur->key,env_cur->val,'=');
+		if (ret[i] == NULL)
+			return(freemem(ret), NULL); // error handling
 		i++;
 		env_cur = env_cur->next;
 	}

@@ -5,7 +5,8 @@
 # define DEFAULT_PATH "/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin"
 
 char        *ft_get_env(t_env *env, char *key);
-int         ft_set_env(t_shell *sh, char *key, char *val);
+int         ft_set_env(t_shell *sh, char *src);
+int         ft_set_env_kv(t_shell *sh, char *key, char *val);
 int         ft_unset_env(t_shell *sh, char *key);
 int         env_count(t_env *env);
 void        free_env_entry(t_env_entry *entry);

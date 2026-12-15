@@ -31,20 +31,19 @@ char	*ft_get_env(t_env *env, char *key)
  * The caller retains ownership of both arguments.
  * on error returns 1
  */
-int	ft_set_env(t_shell *sh, char *key, char *val)
+int	ft_set_env_kv(t_shell *sh, char *key, char *val)
 {
 	t_env_entry	*temp;
 	char		*dup;
 
 	temp = sh->env->head;
-
 	while (temp)
 	{
 		if (ft_strcmp(temp->key, key) == 0)
 		{
 			dup = ft_strdup(val);
 			if (dup == NULL)
-				return (1);
+				return (1); // error handling
 			free(temp->val);
 			temp->val = dup;
 			return (0);
@@ -53,11 +52,54 @@ int	ft_set_env(t_shell *sh, char *key, char *val)
 	}
 	temp = env_new_entry_kv(key, val);
 	if (temp== NULL)
-		return (1);
+		return (1); // eroro handling
 	add_back_env_entry(&sh->env->head, &sh->env->end, temp);
 	return (0);
 }
 
+int	ft_set_env(t_shell *sh, char *assign)
+{
+	t_env_entry	*temp;
+	char		*dup;
+	char		*delimiter;
+	char		*val;
+
+	delimiter = ft_strchr(assign, '=');
+	if (delimiter)
+	{
+		*delimiter = '\0';
+		val = delimiter + 1;
+	}
+	else
+		val = NULL;
+	temp = sh->env->head;
+	while (temp)
+	{
+		if (ft_strcmp(temp->key, assign) == 0)
+		{
+			if(val)
+			{
+			dup = ft_strdup(val);
+			if (dup == NULL)
+				return (1); // error handling
+			free(temp->val);
+			temp->val = dup;}
+			else{
+				free(temp->val);
+				temp->val = NULL;
+			}
+			return (0);
+		}
+		temp = temp->next;
+	}
+	temp = env_new_entry_kv(assign, val);
+	if (temp== NULL)
+		return (1); // eroro handling
+	add_back_env_entry(&sh->env->head, &sh->env->end, temp);
+	if (delimiter)
+		*delimiter = '=';
+	return (0);
+}
 //env_unset(env, key)
 //  Unlink and free the matching entry. Missing key is silent.
 

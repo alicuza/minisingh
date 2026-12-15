@@ -13,10 +13,15 @@ int	builtin_env(t_shell *sh)
 	temp = sh->env->head;
 	while (temp)
 	{
-		printf("%s", temp->key);
-		printf("=");
-		printf("%s\n", temp->val);
+
+		if (temp->val)
+		{
+			printf("%s=%s\n",
+				temp->key,
+				temp->val);
+		}
 		temp = temp->next;
 	}
 	return (0);
 }
+// promt seems to be buggy
