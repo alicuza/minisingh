@@ -18,7 +18,7 @@ LIBFT			= $(LIBFT_DIR)/build/release/libft.a
 LIBFT_DEBUG		= $(LIBFT_DIR)/build/debug/libft.a
 
 CPPFLAGS		= -I inc -I $(LIBFT_DIR) -I $(LIBFT_DIR)/larena \
-				-I $(LIBFT_DIR)/gnl
+				-I $(LIBFT_DIR)/gnl -I $(LIBFT_DIR)/printf
 LDLIBS			= -lreadline
 
 # ---- sources ------------------------------------------------------------- #

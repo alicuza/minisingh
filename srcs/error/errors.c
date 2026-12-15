@@ -1,9 +1,9 @@
 
 #include <unistd.h>
-
 #include <stdio.h>
 #include "errors.h"
 #include "libft.h"
+
 int	put_error(const char *context, const char *subject, char *message)
 {
 	ft_putstr_fd("minishell: ", STDERR_FILENO);

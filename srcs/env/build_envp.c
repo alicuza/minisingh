@@ -10,6 +10,7 @@ int	env_count(t_env *env)
 	int		count;
 	t_env_entry	*temp;
 
+	count = 0;
 	temp = env->head;
 	while (temp)
 	{

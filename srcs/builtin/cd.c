@@ -6,7 +6,7 @@
 //  One relative or absolute path to chdir. Report failures.
 #include "builtin.h"
 #include "env.h"
-#include <stdio.h>
+#include "ft_printf.h"
 
 int	builtin_cd(t_shell *sh, char *path)
 {
@@ -16,7 +16,7 @@ int	builtin_cd(t_shell *sh, char *path)
 	oldpwd= ft_get_env(sh->env, "PWD");
 
 	if(chdir(path) == -1)
-		return (printf("minishell: cd %s: No such file or directory", path), 1); // error handling
+		return (ft_printf("minishell: cd %s: No such file or directory\n", path), 1); // error handling
 	if (oldpwd)
 	{
 		ft_set_env_kv(sh,"OLDPWD",oldpwd);

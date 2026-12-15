@@ -31,10 +31,12 @@ int run_builtin(t_shell *sh,t_cmd *cmd)
     return builtin_echo(sh,cmd);
   else if (ft_strcmp(cmd_name, "cd") == 0)
   {
-    if (cmd->words->next->next == NULL)
+	if (!cmd->words->next)
+		return (0);
+    if (cmd->words->next && cmd->words->next->next == NULL)
       return (builtin_cd(sh, cmd->words->next->text));
     else
-      return (printf("minishell: cd: too many arguments"),1);
+      return (ft_putendl_fd("minishell: cd: too many arguments", STDERR_FILENO), 1);
   }
   else if (ft_strcmp(cmd_name, "env") == 0)
     return builtin_env(sh);
