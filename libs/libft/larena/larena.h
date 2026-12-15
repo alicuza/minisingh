@@ -3,36 +3,6 @@
 
 # include <stddef.h>
 
-/*
-l = linked: a chain of segments; allocations never move and are returned
-as stable pointers.
-
-struct s_larena_seg:
-    -> next: the next segment in the chain
-    -> cap: the capacity of this segment's payload
-    -> used: the bump offset inside the payload
-
-struct s_larena:
-    -> head: first segment
-    -> tail: segment currently being bumped; always the last segment,
-             because rewind trims everything after the marked segment
-    -> seg_size: requested segment size
-    -> clean: the project's fatal OOM hook (report + cleanup + exit)
-    -> env: the context the hook needs (the shell)
-
-A mark pins a bump position inside the current segment. Rewinding
-restores that position and trims the segments added afterwards, so the
-earlier segments are reused and a.tail is guaranteed to be last.
-
-struct s_larena_mark:
-    -> arena: the arena the mark belongs to
-    -> segment: the segment that was current when the mark was taken
-    -> used: the bump offset inside that segment at that moment
-
-The implementation below is provisional: one malloc per allocation and
-no-op rewind/reset. The segmented design above is the target shape.
-*/
-
 typedef struct s_larena_seg
 {
 	struct s_larena_seg	*next;
@@ -58,7 +28,7 @@ typedef struct s_larena_mark
 
 t_larena		larena_init(size_t seg_size, void (*clean)(void *), void *env);
 void			*larena_alloc(t_larena *a, size_t size, size_t align);
-int				larena_trim(t_larena *a, t_larena_seg *keep);
+int				larena_trim(t_larena *a, t_larena_seg *last);
 t_larena_mark	larena_mark(t_larena *a);
 void			larena_rewind(t_larena_mark mark);
 void			larena_reset(t_larena *a);
