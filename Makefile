@@ -77,9 +77,12 @@ DEPS			= $(OBJS:.o=.d) $(DEBUG_OBJS:.o=.d)
 # ---- targets ------------------------------------------------------------- #
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) | $(LIBFT)
 	$(MAKE) -C $(LIBFT_DIR) all
 	$(CC) $(CFLAGS) $(RELEASE_FLAGS) $(OBJS) $(LIBFT) $(LDLIBS) -o $@
+
+$(LIBFT): FORCE
+	$(MAKE) -C $(LIBFT_DIR) all
 
 $(LIBFT_DEBUG): FORCE
 	$(MAKE) -C $(LIBFT_DIR) debug SAN=$(SAN)
@@ -123,18 +126,11 @@ fclean: clean
 re: fclean
 	$(MAKE) all
 
-# ---- tests --------------------------------------------------------------- #
-test:
-	$(MAKE) -C $(LIBFT_DIR) fclean
-	$(MAKE) -C $(LIBFT_DIR) asan
-	$(CC) -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
-		-I $(LIBFT_DIR)/larena -I $(LIBFT_DIR) \
-		tests/larena_test.c $(LIBFT_DEBUG) -o tests/larena_test
-	./tests/larena_test
-	bash tests/check_tracked.sh
-
 # ---- phony targets ------------------------------------------------------- #
-.PHONY: all debug debug-asan debug-valgrind clean fclean re test FORCE
+.PHONY: all debug debug-asan debug-valgrind clean fclean re FORCE
 
 # ---- dependencies -------------------------------------------------------- #
 -include $(DEPS)
+
+# ---- tests ----------------------------------------------------------------- #
+-include tests/tests.mk
