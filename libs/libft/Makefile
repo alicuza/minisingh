@@ -31,8 +31,8 @@ MAKEFLAGS += -j$(shell nproc 2>/dev/null || echo 1)
 endif
 
 # ---- sanitizer ----------------------------------------------------------- #
-ifdef SAN
-CFLAGS += -fsanitize=address
+ifeq ($(SAN),1)
+CFLAGS += -fsanitize=address,undefined
 endif
 
 # ---- build directories --------------------------------------------------- #
@@ -84,7 +84,6 @@ SRCS = \
 		ft_itoa.c \
 		ft_strmapi.c \
 		ft_striteri.c \
-		ft_print_memory.c \
 		ft_write.c \
 		ft_putchar_fd.c \
 		ft_putstr_fd.c \
@@ -120,7 +119,7 @@ SRCS = \
 		$(ARENA_DIR)/arena_split.c \
 		$(ARENA_DIR)/arena_pointer.c \
 		$(ARENA_DIR)/arena_cleanup.c \
-		$(LARENA_DIR)/larena.c \
+		$(LARENA_DIR)/larena_init.c \
 		$(LARENA_DIR)/larena_alloc.c \
 		$(LARENA_DIR)/larena_rewind.c \
 		$(LARENA_DIR)/larena_strings.c
@@ -143,6 +142,7 @@ $(RELEASE_NAME): $(OBJS)
 
 $(DEBUG_NAME): $(DEBUG_OBJS)
 	$(AR) $(ARFLAGS) $@ $^
+
 
 # ---- object compilation -------------------------------------------------- #
 $(RELEASE_DIR)/%.o: %.c

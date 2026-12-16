@@ -1,5 +1,5 @@
 # ---- project ------------------------------------------------------------- #
-NAME	= minisingh
+NAME	= minishell
 
 # ---- compiler / flags ---------------------------------------------------- #
 CC				= cc
@@ -40,7 +40,22 @@ SRCS = \
 		signal/signals.c \
 		utils/chars.c \
 		utils/errors.c \
-		utils/str_utils.c
+		utils/str_utils.c\
+		utils/ft_strndup.c\
+		utils/ft_strcmp.c\
+		utils/int_utils.c\
+		env/env_free.c\
+		env/env_init.c\
+		env/env_access.c\
+		env/build_envp.c\
+		builtin/env.c\
+		builtin/pwd.c\
+		builtin/cd.c\
+		builtin/unset.c\
+		builtin/dispatch.c\
+		builtin/echo.c\
+		builtin/export.c\
+		error/errors.c\
 
 # ---- build directories --------------------------------------------------- #
 BUILD_DIR		= build
@@ -59,11 +74,26 @@ $(NAME): $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) all
 	$(CC) $(CFLAGS) $(RELEASE_FLAGS) $(OBJS) $(LIBFT) $(LDLIBS) -o $@
 
-$(DEBUG_NAME): $(DEBUG_OBJS)
-	$(MAKE) -C $(LIBFT_DIR) debug
+$(LIBFT_DEBUG): FORCE
+	$(MAKE) -C $(LIBFT_DIR) debug SAN=$(SAN)
+
+$(DEBUG_DIR)/$(NAME): $(DEBUG_OBJS) $(LIBFT_DEBUG)
+	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(DEBUG_FLAGS) $(DEBUG_OBJS) $(LIBFT_DEBUG) $(LDLIBS) -o $@
 
+FORCE:
+
+$(DEBUG_NAME): $(DEBUG_DIR)/$(NAME)
+	ln -sf $(DEBUG_DIR)/$(NAME) $@
+
 debug: $(DEBUG_NAME)
+
+debug-asan: SAN = 1
+debug-asan: CFLAGS += -fsanitize=address,undefined
+debug-asan: $(DEBUG_NAME)
+
+debug-valgrind: debug
+	valgrind --leak-check=full $(VALGRIND_ARGS) ./$(DEBUG_NAME) $(ARGS)
 
 # ---- object compilation -------------------------------------------------- #
 $(RELEASE_DIR)/%.o: srcs/%.c
@@ -86,8 +116,18 @@ fclean: clean
 re: fclean
 	$(MAKE) all
 
+# ---- tests --------------------------------------------------------------- #
+test:
+	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(LIBFT_DIR) asan
+	$(CC) -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
+		-I $(LIBFT_DIR)/larena -I $(LIBFT_DIR) \
+		tests/larena_test.c $(LIBFT_DEBUG) -o tests/larena_test
+	./tests/larena_test
+	bash tests/check_tracked.sh
+
 # ---- phony targets ------------------------------------------------------- #
-.PHONY: all debug clean fclean re
+.PHONY: all debug debug-asan debug-valgrind clean fclean re test FORCE
 
 # ---- dependencies -------------------------------------------------------- #
 -include $(DEPS)
