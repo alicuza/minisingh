@@ -43,7 +43,7 @@ static void	print_here(t_redir *r)
 			printf(" ");
 		line = line->next;
 	}
-	printf("]");
+	printf("]<fd=%d>", r->fd);
 }
 
 static void	print_redirs(t_redir *r)

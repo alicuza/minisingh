@@ -13,5 +13,7 @@ t_redir_type	classify_redir(t_ttype type);
 bool			is_redir(t_ttype type);
 t_cmd			*parse_pipeline(t_parser *p);
 bool			here_read(t_cmd *cmd, t_shell *sh);
+bool			here_prepare(t_cmd *cmd, t_shell *sh);
+void			here_close_fds(t_cmd *cmd);
 
 #endif

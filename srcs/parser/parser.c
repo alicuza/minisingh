@@ -40,6 +40,11 @@ static bool	parse_heredocs(t_cmd *cmd, t_shell *sh)
 		sh->status = 130;
 		return (false);
 	}
+	if (!here_prepare(cmd, sh))
+	{
+		sh->status = 1;
+		return (false);
+	}
 	return (true);
 }
 

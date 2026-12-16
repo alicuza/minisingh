@@ -29,6 +29,7 @@ SRCS = \
 		lexer/lexer.c \
 		lexer/lex_word.c \
 		parser/heredoc.c \
+		parser/here_prep.c \
 		parser/parse_command.c \
 		parser/parser.c \
 		parser/parse_util.c \
@@ -43,6 +44,7 @@ SRCS = \
 		utils/str_utils.c\
 		utils/ft_strndup.c\
 		utils/ft_strcmp.c\
+		utils/ft_close_fd.c\
 		utils/int_utils.c\
 		env/env_free.c\
 		env/env_init.c\
@@ -58,6 +60,7 @@ SRCS = \
 		error/errors.c\
 		expand/builder.c\
 		expand/expand_word.c\
+		expand/expand_here_line.c\
 		expand/expand_var.c\
 		expand/build_filename.c\
 

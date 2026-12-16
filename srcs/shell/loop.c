@@ -27,7 +27,7 @@ int 	count_cmds(t_cmd *cmd_list)
 	return (i);
 }
 
-int	excute_cmd(t_shell *sh,t_cmd *cmd_list)
+int	execute_cmd(t_shell *sh,t_cmd *cmd_list)
 {
 	if (count_cmds(cmd_list) == 1)
 	{
@@ -42,14 +42,17 @@ int	run_line(t_shell *sh, char *line)
 	t_cmd	*cmd_list;
 
 	cmd_list = parse_line(line, sh);
-	if (cmd_list)
+	if (!cmd_list)
 	{
+		if (g_signal == SIGINT)
+			consume_sigint(sh);
+		return (sh->status);
+	}
 	#ifdef DEBUG
 		print_ast(cmd_list, sh);
 	#endif
-		sh->status = 0;
-	}
-	sh->status = excute_cmd(sh,cmd_list);
+	sh->status = execute_cmd(sh,cmd_list);
+	here_close_fds(cmd_list);
 	if (g_signal == SIGINT)
 		consume_sigint(sh);
 	return (sh->status);
