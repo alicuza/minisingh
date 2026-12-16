@@ -56,6 +56,10 @@ SRCS = \
 		builtin/echo.c\
 		builtin/export.c\
 		error/errors.c\
+		expand/builder.c\
+		expand/expand_word.c\
+		expand/expand_var.c\
+		expand/build_filename.c\
 
 # ---- build directories --------------------------------------------------- #
 BUILD_DIR		= build
