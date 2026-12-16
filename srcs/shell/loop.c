@@ -31,7 +31,7 @@ int	excute_cmd(t_shell *sh,t_cmd *cmd_list)
 {
 	if (count_cmds(cmd_list) == 1)
 	{
-		if (is_builtin(cmd_list->words->text))
+		if (cmd_list->words && is_builtin(cmd_list->words->text))
 			return run_builtin(sh,cmd_list);
 	}
 	return (1);
