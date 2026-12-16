@@ -20,13 +20,13 @@ int builtin_echo(t_shell *sh, t_cmd *cmd)
     }
     while (words)
     {
-        ft_putstr_fd(words->text, STDIN_FILENO);
+        ft_putstr_fd(words->text, STDOUT_FILENO);
         if (words->next)
-            ft_putchar_fd(' ', STDIN_FILENO);
+            ft_putchar_fd(' ', STDOUT_FILENO);
         words = words->next;
     }
     if (printnewline)
-        ft_putchar_fd('\n', STDIN_FILENO);
+        ft_putchar_fd('\n', STDOUT_FILENO);
     return (0);
 }
 //builtin_echo(sh, argv)
