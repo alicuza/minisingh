@@ -16,9 +16,9 @@
       `builtin_pwd`, `builtin_unset`.
 - [ ] Create `inc/execute.h`: `run_pipeline`, `apply_redirs`, `find_path`,
       `spawn_stage`, `pipe_advance`. Keep other execution helpers static.
-- [ ] `inc/expand.h` declares `build_filename` and `expand_here_line`.
-      `build_argv(t_exec *)` is only a commented suggestion; `t_exec` in
-      `types.h` is commented out too.
+- [ ] `inc/expand.h` declares `expand_word`, `expand_filename`, and
+      `expand_here_line`. `build_argv` belongs to execution and is only a
+      prose sketch in `srcs/execute/build_argv.c`.
 - [ ] The `env_init` stub now takes `(t_shell *sh, char **envp)` in
       `inc/shell.h` and `srcs/shell/main.c`; implement that signature.
 
@@ -36,15 +36,16 @@ Existing headers owned by me: `inc/debug.h` (`print_ast`), `inc/utils.h`
 
 ## Expansion — `srcs/expand/`
 
-- [ ] `build_argv.c`: `build_argv`. Fill the suggested `e->argv` from `cmd->words`
-      with `$VAR`, `$?`, quotes, splitting, quote removal.
 - [ ] `expand_word.c`: `add_field`, `expand_var`, `scan_word`.
-- [ ] `build_filename.c`: `build_filename`. One string, no splitting.
+- [ ] `expand_filename.c`: `expand_filename`. Exactly one field or no filename.
 - [ ] `expand_here_line.c`: `expand_here_line(sh, line, expand)`. `$VAR`/`$?`
       only, quotes literal, no splitting.
 
 ## Execution — `srcs/execute/`
 
+- [ ] `build_argv.c`: `build_argv`. Iterate over raw command words, call
+      `expand_word` for each, and flatten the resulting fields into the
+      suggested arena-owned, NULL-terminated `e->argv`.
 - [ ] `run_pipeline.c`: `count_stages`, `wait_status_code`, `wait_children`,
       `run_parent_builtin`, `run_pipeline`. `print_ast` under `#ifdef DEBUG`. Parent closes heredoc fds.
 - [ ] `child.c`: `exec_external`, `run_child`, `fork_child`, `spawn_stage`,
