@@ -43,22 +43,22 @@ size_t	ft_strcspn(const char *str, char c)
 	return (i);
 }
 
-int	export_set(t_shell *sh, t_cmd *cmd)
+int	export_set(t_shell *sh, char **argv)
 {
-	t_word *args;
+	int	i;
 
-	args = cmd->words->next;
-	while (args)
+	i = 1;
+	while (argv[i])
 	{
-		if (is_valid_identifier(args->text) == 0)
+		if (is_valid_identifier(argv[i]) == 0)
 		{
-			put_error("export", args->text, "not a valid identifier");
-			args = args->next;
+			put_error("export", argv[i], "not a valid identifier");
+			i++;
 			continue ;
 		}
-		if(ft_set_env(sh, args->text))
+		if(ft_set_env(sh,argv[i]))
 			return (1);
-		args = args->next;
+		i++;
 	}
 	return (1);
 }
@@ -91,11 +91,11 @@ int	export_list(t_shell *sh)
 	return (0);
 }
 
-int builtin_export(t_shell *sh, t_cmd *cmd)
+int builtin_export(t_shell *sh, char **argv)
 {
-	if (cmd->words->next == NULL)
+	if (argv[1] == NULL)
 		return export_list(sh);
-	return export_set(sh, cmd);
+	return export_set(sh, argv);
 }
 //builtin_export(sh, argv)
   //Validate identifiers, then store pairs. No options.

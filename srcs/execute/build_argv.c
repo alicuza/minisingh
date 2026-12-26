@@ -1,5 +1,94 @@
-build_argv(e)
+/*build_argv(e)
   Iterate over e->cmd->words in order. For each raw word, call
   expand_word(e->sh, word->text, &count) and append every returned field
   to e->argv. Omit zero-field words and preserve empty fields. The array
-  lives in e->sh->arena and ends with NULL.
+  lives in e->sh->arena and ends with NULL.*/
+
+#include "types.h"
+#include "expand.h"
+#include <stdio.h>
+#include "libft.h"
+
+static size_t 	count_cmdwords(t_word *word_list)
+{
+	t_word	*words;
+	size_t	i;
+
+	i = 0;
+	words = word_list;
+	while (words)
+	{
+		i++;
+		words = words->next;
+	}
+	return (i);
+}
+
+static char	**newbuff(char **buff, size_t  count, size_t *size)
+{
+	char	**new_argv;
+	size_t	j;
+
+	*size *= 2;
+	new_argv = malloc(sizeof(char *) * (*size + 1));
+	if (!new_argv)
+		return (NULL);
+	j = 0;
+	while (j < count)
+	{
+		new_argv[j] = buff[j];
+		j++;
+	}
+	return (new_argv);
+}
+static char **append_fields(
+	char **argv, char **fields,
+    size_t *count, size_t *capacity)
+{
+	char	**tmp;
+	size_t	i;
+
+	i = 0;
+	while (fields[i])
+	{
+		if (*count == *capacity)
+		{
+			tmp = newbuff(argv, *count, capacity);
+			if (!tmp)
+				return (NULL);
+			free(argv);
+			argv = tmp;
+		}
+		argv[(*count)++] = fields[i++];
+	}
+	return (argv);
+}
+
+char	**get_argv(t_shell *sh, t_cmd *cmd)
+{
+	char	**argv;
+	char	**fields;
+	size_t	count;
+	size_t	capacity;
+	size_t	i;
+	t_word	*tmp;
+
+	count = 0;
+	capacity = count_cmdwords(cmd->words) * 2;
+	argv = malloc(sizeof(char *) * (capacity + 1));
+	if (!argv)
+		return (NULL);
+	tmp = cmd->words;
+	while (tmp)
+	{
+		fields = expand_word(sh, tmp->text, &i);
+		if (!fields)
+			return (free(argv), perror("malloc"), NULL); // eror handling
+		argv = append_fields(argv, fields, &count, &capacity);
+		if (!argv)
+			return (NULL);
+		tmp = tmp->next;
+	}
+	argv[count] = NULL;
+	return (argv);
+}
