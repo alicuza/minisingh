@@ -17,5 +17,7 @@ int		ft_strcmp(const char *s1, const char *s2);
 void	ft_close_fd(int *fd);
 int		is_integer(long num, char *end);
 long	ft_strtoi_as_long(char *str, char *end);
+char	*ft_strjoin_char(char const *s1, char const *s2, char sep);
+char	*ft_strnjoin_char(char *s1, size_t n, char *s2, char sep);
 
 #endif

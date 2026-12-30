@@ -4,6 +4,8 @@
 #include "env.h"
 #include "libft.h"
 #include <stdlib.h>
+#include "utils.h"
+#include <stdio.h>
 
 int	env_count(t_env *env)
 {
@@ -20,28 +22,6 @@ int	env_count(t_env *env)
 	return (count);
 }
 
-char	*ft_strjoin_char(char const *s1, char const *s2, char sep)
-{
-	size_t	len;
-	char	*joined;
-
-	if (!s1 || !s2 )
-		return (NULL);
-	len = ft_strlen(s1);
-	len++;
-	len += ft_strlen(s2);
-	joined = (char *)malloc(sizeof(char) * (len + 1));
-	if (!joined)
-		return (NULL);
-	len = 0;
-	while (*s1)
-		joined[len++] = *(s1++);
-	joined[len++] = sep;
-	while (*s2)
-		joined[len++] = *(s2++);
-	joined[len] = '\0';
-	return (joined);
-}
 
 void	freemem(char **mem)
 {
@@ -56,11 +36,11 @@ void	freemem(char **mem)
 	free(mem);
 }
 
-char	**envp(t_env *env)
+char	**get_envp(t_env *env)
 {
-	int		i;
-	int		count;
-	char      	**ret;
+	int			i;
+	int			count;
+	char		**ret;
 	t_env_entry	*env_cur;
 
 	i = 0;
@@ -72,9 +52,9 @@ char	**envp(t_env *env)
 	env_cur = env->head;
 	while (i < count && env_cur)
 	{
-		ret[i] = ft_strjoin_char(env_cur->key,env_cur->val,'=');
+		ret[i] = ft_strjoin_char(env_cur->key, env_cur->val, '=');
 		if (ret[i] == NULL)
-			return(freemem(ret), NULL); // error handling
+			return(freemem(ret), perror("malloc"), NULL); // error handling
 		i++;
 		env_cur = env_cur->next;
 	}

@@ -16,17 +16,14 @@ int	builtin_cd(t_shell *sh, char *path)
 
 	oldpwd = ft_get_env(sh->env, "PWD");
 	if (chdir(path) == -1)
-		return (put_error("cd",
-				path,
-				"No such file or directory")
+		return (shell_error("cd",path,
+				"No such file or directory"),1
 			); // error handling
 	if (oldpwd && ft_set_env_kv(sh, "OLDPWD", oldpwd) != 0)
 		return (1);
 	pwd = getcwd(NULL,0);
 	if (pwd == NULL)
-	{
-		return (put_error("cd", "getcwd", strerror(errno))); //error handling
-	}
+		return (shell_error("cd", "getcwd", strerror(errno)),1); //error handling
 	if (ft_set_env_kv(sh, "PWD", pwd) != 0)
 	{
 		free(pwd);

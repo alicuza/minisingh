@@ -16,18 +16,14 @@ int	is_valid_identifier(const char *assign)
 		return (0);
 	i = 0;
 	if (assign[i] != '_' && !ft_isalpha(assign[i]))
-	{
 		return (0);
-	}
 	i++;
 	while(assign[i])
 	{
 		if (assign[i] == '=')
 			break ;
 		if (assign[i] != '_' && !ft_isalnum(assign[i]))
-		{
 			return (0);
-		}
 		i++;
 	}
 	return (1);
@@ -52,15 +48,15 @@ int	export_set(t_shell *sh, char **argv)
 	{
 		if (is_valid_identifier(argv[i]) == 0)
 		{
-			put_error("export", argv[i], "not a valid identifier");
+			shell_error("export", argv[i], "not a valid identifier");
 			i++;
 			continue ;
 		}
-		if(ft_set_env(sh,argv[i]))
+		if(ft_set_env(sh,argv[i]) != 0)
 			return (1);
 		i++;
 	}
-	return (1);
+	return (0);
 }
 
 //export_set(sh, arg, n)
@@ -72,15 +68,16 @@ void	print_export_entry(t_env_entry *entry)
 {
 	if (!entry || !entry->key)
 		return ;
-	printf("declare -x %s", entry->key);
+	ft_putstr_fd("declare -x ", STDOUT_FILENO);
+	ft_putstr_fd(entry->key, STDOUT_FILENO);
 	if (entry->val)
-		printf("=\"%s\"", entry->val);
-	printf("\n");
+		ft_putstr_fd(entry->val, STDOUT_FILENO);
+	ft_putchar_fd('\n', STDOUT_FILENO);
 }
 
 int	export_list(t_shell *sh)
 {
-	t_env_entry *head;
+	t_env_entry	*head;
 
 	head = sh->env->head;
 	while (head)

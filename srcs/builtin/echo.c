@@ -21,7 +21,7 @@ static int	newline_flag(char *str)
 int	builtin_echo(t_shell *sh, char **argv)
 {
 	int	newline;
-    int	i;
+	int	i;
 
 	(void)sh;
 	i = 1;

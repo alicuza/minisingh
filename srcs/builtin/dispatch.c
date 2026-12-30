@@ -28,7 +28,7 @@ int	run_builtin(t_shell *sh, char **argv)
 	while (argv[ac])
 		ac++;
 	cmd_name = argv[0];
-	if (ft_strcmp(cmd_name,"pwd") == 0)
+	if (ft_strcmp(cmd_name, "pwd") == 0)
 		return (builtin_pwd());
 	else if (ft_strcmp(cmd_name, "echo") == 0)
 		return builtin_echo(sh,argv);
@@ -39,7 +39,7 @@ int	run_builtin(t_shell *sh, char **argv)
 		if (ac == 2)
 			return (builtin_cd(sh, argv[1]));
 		else
-			return (put_error("cd", NULL, "too many arguments"));
+			return (shell_error("cd", NULL, "too many arguments"),1);
 	}
 	else if (ft_strcmp(cmd_name, "env") == 0)
 		return builtin_env(sh);
@@ -47,6 +47,8 @@ int	run_builtin(t_shell *sh, char **argv)
 		return builtin_unset(sh, argv);
 	else if (ft_strcmp(cmd_name, "export") == 0)
 		return builtin_export(sh, argv);
+	else if (ft_strcmp(cmd_name, "exit") == 0)
+		return builtin_exit(sh, argv);
 	return (1);
 }
 

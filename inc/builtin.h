@@ -14,6 +14,7 @@ int	builtin_cd(t_shell *sh, char *path);
 int	builtin_echo(t_shell *sh, char **argv);
 int	builtin_unset(t_shell *sh, char **argv);
 int	builtin_export(t_shell *sh, char **argv);
+int builtin_exit(t_shell *sh, char **argv);
 int	is_builtin(char *cmd_name);
 int run_builtin(t_shell *sh,char **argv);
 

@@ -5,15 +5,18 @@
 //builtin_pwd(sh)
   //getcwd, print, free. No options.
 #include "builtin.h"
+#include "libft.h"
+#include "errors.h"
+#include <string.h>
 
-int builtin_pwd(void)
+int	builtin_pwd(void)
 {
-  char *cwd;
+	char	*cwd;
 
-    cwd = getcwd(NULL,0);
-    if (cwd == NULL)
-        return (perror("malloc"),1); // error handling
-    printf("%s\n", cwd);
-    free(cwd);
-    return (0);
+	cwd = getcwd(NULL,0);
+	if (cwd == NULL)
+		return (shell_error("pwd", "getcwd", strerror(errno)),1); // error handling
+	ft_putendl_fd(cwd, STDOUT_FILENO);
+	free(cwd);
+	return (0);
 }

@@ -57,7 +57,7 @@ static bool	here_write_body(int fd, t_redir *r, t_shell *sh, char *name)
 	if (err)
 	{
 		unlink(name);
-		put_error("heredoc", name, strerror(err));
+		shell_error("heredoc", name, strerror(err));
 	}
 	return (err == 0);
 }
@@ -73,7 +73,7 @@ static bool	here_materialise(t_redir *r, t_shell *sh)
 	fd = here_tmp_create(sh, name, HEREDOC_NAME_MAX);
 	if (fd < 0)
 	{
-		put_error("heredoc", name, strerror(errno));
+		shell_error("heredoc", name, strerror(errno));
 		return (false);
 	}
 	if (!here_write_body(fd, r, sh, name))
@@ -85,7 +85,7 @@ static bool	here_materialise(t_redir *r, t_shell *sh)
 		larena_rewind(mark);
 		return (true);
 	}
-	put_error("heredoc", name, strerror(errno));
+	shell_error("heredoc", name, strerror(errno));
 	ft_close_fd(&fd);
 	unlink(name);
 	return (false);

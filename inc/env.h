@@ -14,5 +14,7 @@ void        free_env(t_env *sh);
 t_env_entry	*env_new_entry_kv(char *key, char *val);
 t_env	    *env_init(char **envp);
 void	    add_back_env_entry(t_env_entry **head, t_env_entry **end, t_env_entry *new);
+char        **get_envp(t_env *env);
+char        *ft_shlvl(char *oldlvl);
 
 #endif

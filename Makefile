@@ -43,6 +43,7 @@ SRCS = \
 		utils/errors.c \
 		utils/str_utils.c\
 		utils/ft_strndup.c\
+		utils/ft_strjoin_utils.c\
 		utils/ft_strcmp.c\
 		utils/ft_close_fd.c\
 		utils/int_utils.c\
@@ -50,6 +51,7 @@ SRCS = \
 		env/env_init.c\
 		env/env_access.c\
 		env/build_envp.c\
+		env/env_shlvl_utils.c\
 		builtin/env.c\
 		builtin/pwd.c\
 		builtin/cd.c\
@@ -57,7 +59,7 @@ SRCS = \
 		builtin/dispatch.c\
 		builtin/echo.c\
 		builtin/export.c\
-		error/errors.c\
+		builtin/exit.c\
 		expand/expand.c\
 		expand/expand_span.c\
 		expand/expand_field.c\
@@ -65,6 +67,11 @@ SRCS = \
 		expand/expand_here_line.c\
 		expand/expand_var.c\
 		expand/expand_filename.c\
+		execute/path.c\
+		execute/redir.c\
+		execute/build_argv.c\
+		execute/run_pipeline.c\
+		execute/child.c\
 
 # ---- build directories --------------------------------------------------- #
 BUILD_DIR		= build

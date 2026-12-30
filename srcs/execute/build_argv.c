@@ -8,6 +8,7 @@
 #include "expand.h"
 #include <stdio.h>
 #include "libft.h"
+#include "execute.h"
 
 static size_t 	count_cmdwords(t_word *word_list)
 {
@@ -41,7 +42,8 @@ static char	**newbuff(char **buff, size_t  count, size_t *size)
 	}
 	return (new_argv);
 }
-static char **append_fields(
+
+static char	**append_fields(
 	char **argv, char **fields,
     size_t *count, size_t *capacity)
 {
@@ -64,7 +66,7 @@ static char **append_fields(
 	return (argv);
 }
 
-char	**get_argv(t_shell *sh, t_cmd *cmd)
+int	build_argv(t_exec *e, t_cmd *cmd)
 {
 	char	**argv;
 	char	**fields;
@@ -77,18 +79,19 @@ char	**get_argv(t_shell *sh, t_cmd *cmd)
 	capacity = count_cmdwords(cmd->words) * 2;
 	argv = malloc(sizeof(char *) * (capacity + 1));
 	if (!argv)
-		return (NULL);
+		return (perror("malloc"),1);
 	tmp = cmd->words;
 	while (tmp)
 	{
-		fields = expand_word(sh, tmp->text, &i);
+		fields = expand_word(e->sh, tmp->text, &i);
 		if (!fields)
-			return (free(argv), perror("malloc"), NULL); // eror handling
+			return (free(argv), perror("malloc"), 1); // eror handling
 		argv = append_fields(argv, fields, &count, &capacity);
 		if (!argv)
-			return (NULL);
+			return (perror("malloc"),1);
 		tmp = tmp->next;
 	}
 	argv[count] = NULL;
-	return (argv);
+	e->argv = argv;
+	return (0);
 }
