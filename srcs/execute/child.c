@@ -12,6 +12,7 @@
 #include "env.h"
 #include "builtin.h"
 #include "signals.h"
+#include "errors.h"
 
 void    free_mem(char **mem)
 {
@@ -32,25 +33,17 @@ void	exec_external(t_shell *sh, char **argv)
 	char		*path;
 	char		**envp;
     int			alloc_err;
-	struct stat	st;
+    int         status;
 
     alloc_err = 0;
 	if (!argv || !argv[0] || argv[0][0] == '\0')
 		exit(127);
-	path = find_exec_path(argv[0],ft_get_env(sh->env,"PATH"),&alloc_err);
-    // error handling of  allloc_Err
+	path = validate_cmd(argv[0],ft_get_env(sh->env,"PATH"), &status, &alloc_err); // error handling of  allloc_Err
 	if (!path)
 	{
-		ft_putstr_fd(argv[0], 2);
-		ft_putendl_fd(": command not found", 2);
-		exit(127);
-	}
-	if (stat(path, &st) == 0 && S_ISDIR(st.st_mode))
-	{
-		ft_putstr_fd(argv[0], 2);
-		ft_putendl_fd(": Is a directory", 2);
-		free(path);
-		exit(126);
+        if(alloc_err)
+            oom_exit(sh);
+		exit(status);
 	}
 	envp = get_envp(sh->env);
 	execve(path, argv, envp);
