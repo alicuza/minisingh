@@ -42,7 +42,6 @@ int	redir_open(t_shell *sh, t_redir *redir)
 	else if (redir->type == R_APPEND)
 		redir->fd = open(filename,
 				O_WRONLY | O_CREAT | O_APPEND, 0644);
-	free(filename);
 	if (redir->fd == -1)
 		return (perror(redir->word), -1);
 	if (redir->type == R_IN)
