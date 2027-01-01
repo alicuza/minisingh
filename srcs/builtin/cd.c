@@ -9,7 +9,7 @@
 #include "errors.h"
 #include "string.h"
 
-int cd_path(t_shell*sh, char *path)
+static int	cd_path(t_shell*sh, char *path)
 {
 	char	*oldpwd;
 	char	*pwd;
@@ -31,18 +31,17 @@ int cd_path(t_shell*sh, char *path)
 	return (0);
 }
 
-int cd_home(t_shell *sh)
+static int	cd_home(t_shell *sh)
 {
 	char *home;
 	home = ft_get_env(sh->env, "HOME");
 	if(home == NULL || *home == '\0')
 		return (shell_error(NULL,"cd",
-				"HOME not set"),1
-				);
+			"HOME not set"),1);
 	return (cd_path(sh, home));
 }
 
-int cd_back(t_shell *sh)
+static int	cd_back(t_shell *sh)
 {
 	char	*oldpwd;
 	int		ret;
@@ -50,7 +49,7 @@ int cd_back(t_shell *sh)
 	oldpwd = ft_get_env(sh->env, "OLDPWD");
 	if (oldpwd == NULL)
 		return (shell_error(NULL,"cd",
-				"OLDPWD not set"),1
+				"OLDPWD not set"), 1
 				);
 	if (*oldpwd == '\0')
 		return (ft_putendl_fd("",STDOUT_FILENO),0);
@@ -63,7 +62,7 @@ int cd_back(t_shell *sh)
 int	builtin_cd(t_shell *sh, char **argv)
 {
 	if (!argv[1])
-		return (cd_home(sh)); // cd home not sure
+		return (cd_home(sh));
 	if (!argv[2])
 	{
 		if (argv[1][0] == '\0')
