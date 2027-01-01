@@ -22,25 +22,14 @@ int	is_builtin(char *cmd_name)
 int	run_builtin(t_shell *sh, char **argv)
 {
 	char	*cmd_name;
-	int		ac;
 
-	ac = 0;
-	while (argv[ac])
-		ac++;
 	cmd_name = argv[0];
 	if (ft_strcmp(cmd_name, "pwd") == 0)
 		return (builtin_pwd());
 	else if (ft_strcmp(cmd_name, "echo") == 0)
 		return builtin_echo(sh,argv);
 	else if (ft_strcmp(cmd_name, "cd") == 0)
-	{
-		if (!argv[1])
-			return (0); // cd home not sure
-		if (ac == 2)
-			return (builtin_cd(sh, argv[1]));
-		else
-			return (shell_error("cd", NULL, "too many arguments"),1);
-	}
+		return builtin_cd(sh, argv);
 	else if (ft_strcmp(cmd_name, "env") == 0)
 		return builtin_env(sh);
 	else if (ft_strcmp(cmd_name, "unset") == 0)
