@@ -50,7 +50,10 @@ int	export_set(t_shell *sh, char **argv)
 	{
 		if (is_valid_identifier(argv[i]) == 0)
 		{
-			shell_error("export", argv[i], "not a valid identifier");
+			ft_putstr_fd("minishell: export: `", STDERR_FILENO);
+			ft_putstr_fd(argv[i],STDERR_FILENO);
+			ft_putendl_fd("': not a valid identifier", STDERR_FILENO);
+			//shell_error("export", argv[i], "not a valid identifier");
 			ret = 1;
 			i++;
 			continue ;
@@ -74,7 +77,10 @@ void	print_export_entry(t_env_entry *entry)
 	ft_putstr_fd("declare -x ", STDOUT_FILENO);
 	ft_putstr_fd(entry->key, STDOUT_FILENO);
 	if (entry->val)
+	{
+		ft_putchar_fd('=',STDOUT_FILENO);
 		ft_putstr_fd(entry->val, STDOUT_FILENO);
+	}
 	ft_putchar_fd('\n', STDOUT_FILENO);
 }
 
