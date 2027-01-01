@@ -4,11 +4,10 @@
 
 #include "execute.h"
 #include "types.h"
-#include <fcntl.h>
 #include "utils.h"
-# include <fcntl.h>
-#include <unistd.h>
 #include "expand.h"
+#include <unistd.h>
+#include <fcntl.h>
 #include <stdlib.h>
 #include <stdio.h>
 /*redir_open(r)

@@ -46,7 +46,7 @@ int	builtin_exit(t_shell *sh, char **argv)
 		free(argv);
 		shell_exit(sh, &err);
 	}
-	err.status = ft_atoi(argv[1]) % 256;
+	err.status = ft_atol(argv[1]) % 256;
 	if (argv[2] == NULL)
 	{
 		free(argv);

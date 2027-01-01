@@ -132,18 +132,15 @@ int	shell_loop(t_shell *sh)
 			continue ;
 		}
 		if (!line)
+		{
+			if (sh->is_interactive)
+				ft_putendl_fd("exit", 1);
 			break ;
+		}
 		if (*line && sh->is_interactive)
 			add_history(line);
 		sh->status = run_line(sh, line);
 		larena_reset(&sh->arena);
-		#ifdef DEBUG
-		if(ft_strncmp(line,"exit",4)==0)
-		{
-			free(line);
-			break ;
-		}
-		#endif
 		free(line);
 	}
 	return (sh->status);
