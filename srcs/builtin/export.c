@@ -42,13 +42,16 @@ size_t	ft_strcspn(const char *str, char c)
 int	export_set(t_shell *sh, char **argv)
 {
 	int	i;
+	int ret;
 
 	i = 1;
+	ret = 0;
 	while (argv[i])
 	{
 		if (is_valid_identifier(argv[i]) == 0)
 		{
 			shell_error("export", argv[i], "not a valid identifier");
+			ret = 1;
 			i++;
 			continue ;
 		}
@@ -56,7 +59,7 @@ int	export_set(t_shell *sh, char **argv)
 			return (1);
 		i++;
 	}
-	return (0);
+	return (ret);
 }
 
 //export_set(sh, arg, n)
