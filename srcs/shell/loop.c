@@ -124,7 +124,7 @@ int	shell_loop(t_shell *sh)
 
 	while (true)
 	{
-		line = read_line("\033[1;32mmini$\033[0m ");
+		line = read_line("mini$ ");
 		if (g_signal == SIGINT)
 		{
 			consume_sigint(sh);

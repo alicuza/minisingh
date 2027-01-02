@@ -35,15 +35,16 @@ int	builtin_exit(t_shell *sh, char **argv)
 	if (!argv[1])
 	{
 		free(argv);
-		printf("exit\n");
+		ft_putendl_fd("exit", 1);
 		shell_exit(sh, &err);
 	}
-	if (is_exit_arg_valid(argv)==0)
+	if (is_exit_arg_valid(argv) == 0)
 	{
 		err.name = "exit";
 		err.msg = "numeric argument required";
 		err.status = 2;
 		free(argv);
+		ft_putendl_fd("exit", 1);
 		shell_exit(sh, &err);
 	}
 	err.status = ft_atol(argv[1]) % 256;
@@ -52,6 +53,7 @@ int	builtin_exit(t_shell *sh, char **argv)
 		free(argv);
 		shell_exit(sh, &err);
 	}
+	ft_putendl_fd("exit", 1);
 	return (shell_error("exit", "too many arguments", NULL), 1);
 }
   /*No arg: exit with current status. More than one arg: report, stay.
