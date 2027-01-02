@@ -77,10 +77,14 @@ char	*validate_cmd(char *cmd_name, char *env_path, int *status, int *alloc_err)
 	exec_path = NULL;
 	if (ft_strchr(cmd_name, '/'))
 		return validate_cmd_with_abs_path(cmd_name, status);
-	if (!env_path)
-		return (shell_error(NULL, cmd_name,
-			"command not found"), *status = 127, NULL);
-	exec_path = find_exec_path(cmd_name, env_path, alloc_err);
+	if (!env_path || !(*env_path))
+	{
+		exec_path = ft_strjoin("./", cmd_name);
+		if (exec_path==NULL)
+			*alloc_err=1;
+	}
+	else
+		exec_path = find_exec_path(cmd_name, env_path, alloc_err);
 	if (*alloc_err)
 		return (perror("malloc"), NULL); // error handling
 	if (exec_path == NULL)
@@ -89,7 +93,7 @@ char	*validate_cmd(char *cmd_name, char *env_path, int *status, int *alloc_err)
 			*status = 127,
 			NULL);
 	if (check_for_directory(exec_path,status))
-		return (free(exec_path),NULL);
+		return (free(exec_path), *status = 127, NULL);
 	if (access(exec_path, X_OK) != 0)
 		return (free(exec_path),
 			shell_error(NULL, cmd_name, "Permission denied"),
