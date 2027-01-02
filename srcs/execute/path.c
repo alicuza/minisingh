@@ -22,7 +22,7 @@ char	*find_exec_path(char *cmd_name, char *env_path, int *alloc_err)
 	while (1)
 	{
 		sep = ft_strchr(env_path + i, ':');
-		if (sep && (*(sep + 1) == ':' || *(sep + 1) == '\0' || i == 0))
+		if (sep && (*(sep + 1) == ':' || *(sep + 1) == '\0'|| sep == env_path))
 			exec_path  = ft_strjoin("./", cmd_name);
 		else if (sep)
 			exec_path = ft_strnjoin_char(env_path + i,
