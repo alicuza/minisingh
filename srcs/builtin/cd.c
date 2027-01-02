@@ -52,10 +52,10 @@ static int	cd_back(t_shell *sh)
 				"OLDPWD not set"), 1
 				);
 	if (*oldpwd == '\0')
-		return (ft_putendl_fd("",STDOUT_FILENO),0);
-	ret = cd_path(sh,oldpwd);
+		return (ft_putendl_fd("", STDOUT_FILENO), 0);
+	ret = cd_path(sh, oldpwd);
 	if (ret == 0)
-		ft_putendl_fd(oldpwd, STDOUT_FILENO);
+		ft_putendl_fd(ft_get_env(sh->env, "PWD"), STDOUT_FILENO);
 	return (ret);
 }
 
@@ -66,7 +66,7 @@ int	builtin_cd(t_shell *sh, char **argv)
 	if (!argv[2])
 	{
 		if (argv[1][0] == '\0')
-			return cd_home(sh);
+			return (0);
 		if (argv[1][0] == '-' && argv[1][1] == '\0')
 			return (cd_back(sh));
 		return (cd_path(sh, argv[1]));
