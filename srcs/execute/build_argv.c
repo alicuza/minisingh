@@ -77,9 +77,11 @@ int	build_argv(t_exec *e, t_cmd *cmd)
 
 	count = 0;
 	capacity = count_cmdwords(cmd->words) * 2;
+	if(capacity == 0)
+		return (e->argv=NULL, 0);
 	argv = malloc(sizeof(char *) * (capacity + 1));
 	if (!argv)
-		return (perror("malloc"),1);
+		return (perror("malloc"), 1); // error handling
 	tmp = cmd->words;
 	while (tmp)
 	{

@@ -48,6 +48,7 @@ void	exec_external(t_shell *sh, char **argv)
 	envp = get_envp(sh->env);
 	execve(path, argv, envp);
 	perror(argv[0]);
+    free(argv);
 	free(path);
 	free_mem(envp);
 	if (errno == EACCES || errno == EISDIR)
@@ -71,8 +72,8 @@ void    run_child(t_exec *e)
         close(e->fd[1]);
     }
     if (apply_redirs(e->sh, e->cmd) < 0)
-        exit(1); // own exit needed
-    if (is_builtin(e->argv[0]))
+        exit(1);
+    if (e->argv && is_builtin(e->argv[0]))
         exit(run_builtin(e->sh, e->argv));
     exec_external(e->sh, e->argv);
 }

@@ -116,11 +116,11 @@ int	run_pipeline(t_shell *sh, t_cmd *cmd)
 	#ifdef DEBUG
 		print_ast(cmd,sh);
 	#endif
-	if (cmd && !(cmd->next) && build_argv(&e, cmd) == 0  && is_builtin(e.argv[0]))
+	if (cmd && !(cmd->next) && build_argv(&e, cmd) == 0 && e.argv && is_builtin(e.argv[0]))
 	{
 		e.cmd = cmd;
 		sh->status = run_parent_builtin(&e);
-		//close_heredocs(cmd);
+		//close_heredocs(cmd); // error handling
 		free(e.argv);
 		return (sh->status);
 	}
