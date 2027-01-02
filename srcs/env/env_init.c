@@ -2,37 +2,12 @@
 /* env_init — build the environment list                              */
 /* ------------------------------------------------------------------ */
 
-
 #include "shell.h"
 #include "env.h"
 #include "libft.h"
 #include "utils.h"
 #include "errors.h"
 
-
-
-char *ft_shlvl(char *oldlvl)
-{
-	long lvl;
-	char end;
-
-	end = '\0';
-	//char *lvlstr;
-	if (!oldlvl)
-		return (ft_strdup("1"));
-	lvl = ft_strtoi_as_long(oldlvl, &end);
-	if(!is_integer(lvl,&end))
-		return (ft_strdup("1"));
-	if (lvl < 0)
-		return (ft_strdup("0"));
-	lvl++;
-	if (lvl >1000)
-	{
-		shlvl_warning(lvl);
-		return (ft_strdup("1"));
-	}
-	return (ft_itoa((int)lvl));
-}
 void	add_back_env_entry(t_env_entry **head,
 	t_env_entry **end, t_env_entry *new)
 {
@@ -60,7 +35,7 @@ t_env_entry	*env_new_entry(char *src)
 	if (new == NULL)
 		return  (NULL);
 	new->next = NULL;
-	delimiter = ft_strchr(src,'=');
+	delimiter = ft_strchr(src, '='); // buggy
 	new->key = ft_strndup(src, delimiter - src);
 	if (new->key == NULL)
 		return (free(new), NULL); // error handling
@@ -72,6 +47,7 @@ t_env_entry	*env_new_entry(char *src)
 		return (free(new->key), free(new), NULL); // error handling
 	return (new);
 }
+
 t_env_entry	*env_new_entry_kv(char *key, char *val)
 {
 	t_env_entry	*new;
@@ -90,7 +66,7 @@ t_env_entry	*env_new_entry_kv(char *key, char *val)
 	}
 	new->val = ft_strdup(val);
 	if (new->val == NULL)
-		return (free(new->key), free(new), NULL);
+		return (free(new->key), free(new), NULL); // error handling
 	return (new);
 }
 
@@ -110,13 +86,12 @@ t_env	*env_init(char **envp)
 	{
 		new = env_new_entry(envp[i]);
 		if (new == NULL)
-			return (free_env(env),NULL);
-		add_back_env_entry(&env->head,&env->end,new);
+			return (free_env(env), NULL);
+		add_back_env_entry(&env->head, &env->end, new);
 		i++;
 	}
 	return (env);
 }
-
 
 //env_append(env, src, sh)
  // Append the entry built from src to the end of env's list. Oom on failure.

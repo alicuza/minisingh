@@ -4,21 +4,21 @@
 
 //  Print each entry of the environment array. No options or arguments.
 #include "types.h"
-#include <stdio.h>
+#include "libft.h"
 
 int	builtin_env(t_shell *sh)
 {
-	t_env_entry *temp;
+	t_env_entry	*temp;
 
 	temp = sh->env->head;
 	while (temp)
 	{
 
-		if (temp->val)
+		if (temp->key && temp->val)
 		{
-			printf("%s=%s\n",
-				temp->key,
-				temp->val);
+			ft_putstr_fd(temp->key, STDOUT_FILENO);
+			ft_putchar_fd('=', STDOUT_FILENO);
+			ft_putendl_fd(temp->val, STDOUT_FILENO);
 		}
 		temp = temp->next;
 	}

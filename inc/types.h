@@ -115,17 +115,6 @@ typedef struct s_shell
 	bool		is_interactive;
 }	t_shell;
 
-/* Suggested execution state — comment kept as guidance, not compiled.
-typedef struct s_exec
-{
-	t_shell	*sh;
-	t_cmd	*cmd;
-	char	**argv;
-	int		prev;
-	int		fd[2];
-}	t_exec;
-*/
-
 typedef struct s_parser
 {
 	t_shell			*sh;

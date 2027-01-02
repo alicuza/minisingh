@@ -18,8 +18,9 @@ static t_redir	*parse_redirection(t_parser *p)
 	}
 	word = parse_consume(p);
 	expand_here_body = !word_has_quote(word);
-	r = new_redir_node(p->sh, classify_redir(op), strip_quotes(word),
-			expand_here_body);
+	if (op == T_HEREDOC)
+		word = strip_quotes(word);
+	r = new_redir_node(p->sh, classify_redir(op), word, expand_here_body);
 	p->status = PARSE_OK;
 	return (r);
 }

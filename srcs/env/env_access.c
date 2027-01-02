@@ -43,7 +43,7 @@ int	ft_set_env_kv(t_shell *sh, char *key, char *val)
 		{
 			dup = ft_strdup(val);
 			if (dup == NULL)
-				return (1); // error handling
+				return (perror("malloc"), 1); // error handling
 			free(temp->val);
 			temp->val = dup;
 			return (0);
@@ -52,7 +52,7 @@ int	ft_set_env_kv(t_shell *sh, char *key, char *val)
 	}
 	temp = env_new_entry_kv(key, val);
 	if (temp== NULL)
-		return (1); // eroro handling
+		return (perror("malloc"), 1); // eroro handling
 	add_back_env_entry(&sh->env->head, &sh->env->end, temp);
 	return (0);
 }
@@ -79,14 +79,16 @@ int	ft_set_env(t_shell *sh, char *assign)
 		{
 			if(val)
 			{
-			dup = ft_strdup(val);
-			if (dup == NULL)
-				return (1); // error handling
-			free(temp->val);
-			temp->val = dup;}
-			else{
+				dup = ft_strdup(val);
+				if (dup == NULL)
+					return (perror("malloc"), 1); // error handling
 				free(temp->val);
-				temp->val = NULL;
+				temp->val = dup;
+			}
+			else
+			{
+				free(temp->val);
+				temp->val = NULL; //buggy
 			}
 			return (0);
 		}

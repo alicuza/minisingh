@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <unistd.h>
 #include "ast.h"
 #include "parser.h"
 #include "utils.h"

@@ -29,6 +29,7 @@ SRCS = \
 		lexer/lexer.c \
 		lexer/lex_word.c \
 		parser/heredoc.c \
+		parser/here_prep.c \
 		parser/parse_command.c \
 		parser/parser.c \
 		parser/parse_util.c \
@@ -42,12 +43,15 @@ SRCS = \
 		utils/errors.c \
 		utils/str_utils.c\
 		utils/ft_strndup.c\
+		utils/ft_strjoin_utils.c\
 		utils/ft_strcmp.c\
+		utils/ft_close_fd.c\
 		utils/int_utils.c\
 		env/env_free.c\
 		env/env_init.c\
 		env/env_access.c\
 		env/build_envp.c\
+		env/env_shlvl_utils.c\
 		builtin/env.c\
 		builtin/pwd.c\
 		builtin/cd.c\
@@ -55,7 +59,19 @@ SRCS = \
 		builtin/dispatch.c\
 		builtin/echo.c\
 		builtin/export.c\
-		error/errors.c\
+		builtin/exit.c\
+		expand/expand.c\
+		expand/expand_span.c\
+		expand/expand_field.c\
+		expand/expand_word.c\
+		expand/expand_here_line.c\
+		expand/expand_var.c\
+		expand/expand_filename.c\
+		execute/path.c\
+		execute/redir.c\
+		execute/build_argv.c\
+		execute/run_pipeline.c\
+		execute/child.c\
 
 # ---- build directories --------------------------------------------------- #
 BUILD_DIR		= build
@@ -70,9 +86,12 @@ DEPS			= $(OBJS:.o=.d) $(DEBUG_OBJS:.o=.d)
 # ---- targets ------------------------------------------------------------- #
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) | $(LIBFT)
 	$(MAKE) -C $(LIBFT_DIR) all
 	$(CC) $(CFLAGS) $(RELEASE_FLAGS) $(OBJS) $(LIBFT) $(LDLIBS) -o $@
+
+$(LIBFT): FORCE
+	$(MAKE) -C $(LIBFT_DIR) all
 
 $(LIBFT_DEBUG): FORCE
 	$(MAKE) -C $(LIBFT_DIR) debug SAN=$(SAN)
@@ -116,18 +135,11 @@ fclean: clean
 re: fclean
 	$(MAKE) all
 
-# ---- tests --------------------------------------------------------------- #
-test:
-	$(MAKE) -C $(LIBFT_DIR) fclean
-	$(MAKE) -C $(LIBFT_DIR) asan
-	$(CC) -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
-		-I $(LIBFT_DIR)/larena -I $(LIBFT_DIR) \
-		tests/larena_test.c $(LIBFT_DEBUG) -o tests/larena_test
-	./tests/larena_test
-	bash tests/check_tracked.sh
-
 # ---- phony targets ------------------------------------------------------- #
-.PHONY: all debug debug-asan debug-valgrind clean fclean re test FORCE
+.PHONY: all debug debug-asan debug-valgrind clean fclean re FORCE
 
 # ---- dependencies -------------------------------------------------------- #
 -include $(DEPS)
+
+# ---- tests ----------------------------------------------------------------- #
+-include tests/tests.mk

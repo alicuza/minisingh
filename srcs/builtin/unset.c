@@ -8,15 +8,15 @@
 //builtin_unset(sh, argv)
   //Validate identifiers, then remove keys. No options.
 
-int builtin_unset(t_shell *sh, t_cmd *cmd)
+int	builtin_unset(t_shell *sh, char **argv)
 {
-  t_word *args;
+	int	i;
 
-  args = cmd->words->next;
-  while (args)
-  {
-    ft_unset_env(sh,args->text);
-    args = args->next;
-  }
-  return (0);
+	i = 1;
+	while (argv[i])
+	{
+		ft_unset_env(sh, argv[i]);
+		i++;
+	}
+	return (0);
 }
